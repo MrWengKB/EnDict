@@ -363,7 +363,8 @@ async function offline() {
   btn.hidden = false;
   let got = await have();
   if (all.every(u => got.has(u))) return done();
-  btn.addEventListener('click', async () => {
+  const save = async () => {
+    if (btn.disabled) return;
     btn.disabled = true;
     try {
       const cache = await caches.open(name);
@@ -384,5 +385,24 @@ async function offline() {
       btn.disabled = false;
       btn.textContent = 'Saving stopped. Continue';
     }
-  });
+  };
+  btn.addEventListener('click', save);
+  // Once installed as an app, it should work offline without being asked
+  addEventListener('appinstalled', save);
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) save();
 }
+
+/* ---------- install ---------- */
+
+let prompt = null;
+addEventListener('beforeinstallprompt', ev => {
+  ev.preventDefault();
+  prompt = ev;
+  $('install').hidden = false;
+});
+addEventListener('appinstalled', () => { $('install').hidden = true; });
+$('install').addEventListener('click', () => {
+  $('install').hidden = true; // the browser allows one prompt per event
+  prompt?.prompt();
+  prompt = null;
+});

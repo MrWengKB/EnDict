@@ -6,7 +6,7 @@ A free English dictionary website: https://endict.mrwengkb.com
 - Plurals, tenses and comparisons find the base word ("children" finds "child")
 - Spelling mistakes get suggestions ("recieve" suggests "receive")
 - Synonyms for each meaning
-- Works offline after "Save for offline use"
+- Installable web app (PWA). It works offline once installed, or after "Save for offline use"
 
 ## How it works
 
