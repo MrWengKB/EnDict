@@ -21,8 +21,20 @@ async function get(url, type) {
   return r[type]();
 }
 
+// Someone who saved the old dictionary for offline use gets the new one saved too.
+// This has to run before data/index.json is fetched, because that clears the old copy.
+async function rememberSaved() {
+  try {
+    for (const name of await caches.keys()) {
+      if (!name.startsWith('endict-data-')) continue;
+      if ((await (await caches.open(name)).keys()).length > 100) localStorage.setItem('endict-saved', '1');
+    }
+  } catch { /* no cache storage */ }
+}
+
 function load() {
   ready = (async () => {
+    await rememberSaved();
     meta = await get('data/index.json', 'json');
     const text = await get('data/words.txt?v=' + meta.version, 'text');
     for (const line of text.split('\n')) {
@@ -359,7 +371,7 @@ async function offline() {
   const name = 'endict-data-' + meta.version;
   const all = meta.starts.map((_, n) => new URL(`data/s/${n}.json?v=${meta.version}`, location.href).href);
   const have = async () => new Set((await (await caches.open(name)).keys()).map(r => r.url));
-  const done = () => { btn.textContent = 'Saved for offline use'; btn.disabled = true; };
+  const done = () => { try { localStorage.setItem('endict-saved', '1'); } catch {} btn.textContent = 'Saved for offline use'; btn.disabled = true; };
   btn.hidden = false;
   let got = await have();
   if (all.every(u => got.has(u))) return done();
@@ -389,7 +401,9 @@ async function offline() {
   btn.addEventListener('click', save);
   // Once installed as an app, it should work offline without being asked
   addEventListener('appinstalled', save);
-  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) save();
+  let saved = false;
+  try { saved = localStorage.getItem('endict-saved') === '1'; } catch {}
+  if (saved || matchMedia('(display-mode: standalone)').matches || navigator.standalone) save();
 }
 
 /* ---------- install ---------- */

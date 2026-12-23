@@ -91,3 +91,13 @@ and/or database.  Title to copyright in this software, database and
 any associated documentation shall at all times remain with
 Princeton University and LICENSEE agrees to preserve same.
 ```
+
+## Wiktionary words
+
+The words listed in `download/wiktionary-words.txt`, and their entries in `data/`, are adapted from
+[English Wiktionary](https://en.wiktionary.org/) (dump of 2026-12-01), written by Wiktionary's contributors
+and licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The adapted entries
+are shared under the same licence. Each entry's authors are listed in the history of
+`https://en.wiktionary.org/wiki/<word>`. Changes: only single English words missing from the other
+sources were added; proper names, media, pronunciations and quotations were left out; wiki markup was
+turned into plain text.
