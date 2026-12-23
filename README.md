@@ -10,7 +10,7 @@ A free English dictionary website: https://endict.mrwengkb.com
 
 ## How it works
 
-There is no server code. The page loads a list of all 614,000 headwords (`data/words.txt`) for suggestions and spelling fixes, then fetches one small file from `data/s/` for the word you open.
+There is no server code. The page loads a list of all 613,000 headwords (`data/words.txt`) for suggestions and spelling fixes, then fetches one small file from `data/s/` for the word you open.
 
 | Path | What it is |
 | --- | --- |
