@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- GA-START: Google Analytics (removed from Play AAB and children's Android apps) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LVJJ4GY9FC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    window['ga-disable-' + (location.hostname.endsWith('mrwengkb.com') ? 'G-LVJJ4GY9FC' : 'G-LTPG53P95H')] = true;
+    gtag('config', 'G-LVJJ4GY9FC');
+  </script>
+  <!-- GA-END -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EnDict: English dictionary</title>
+  <meta name="description" content="A free English dictionary with 221,000 words and phrases, meanings, examples and synonyms.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#f4f7f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101816" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body>
+  <header>
+    <a class="brand" href="#">EnDict</a>
+    <form id="search" role="search" autocomplete="off">
+      <label class="hide" for="q">Search for a word</label>
+      <input id="q" type="search" placeholder="Search for a word" autocomplete="off" autocapitalize="none"
+        autocorrect="off" spellcheck="false" enterkeyhint="search" autofocus
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest">
+      <button type="submit">Search</button>
+      <ul id="suggest" role="listbox" aria-label="Suggestions" hidden></ul>
+    </form>
+  </header>
+  <main id="page">
+    <div class="home">
+      <h1>Look up any English word</h1>
+      <p>221,000 words and phrases. You do not need the exact word: plurals, tenses and small spelling mistakes still find it.</p>
+      <ul class="try">
+        <li><a href="#bright">bright</a> <span>meanings, examples and synonyms</span></li>
+        <li><a href="#children">children</a> <span>finds child</span></li>
+        <li><a href="#taken">taken</a> <span>finds take</span></li>
+        <li><a href="#recieve">recieve</a> <span>suggests receive</span></li>
+        <li><a href="#piece%20of%20cake">piece of cake</a> <span>phrases work too</span></li>
+      </ul>
+    </div>
+  </main>
+  <footer>
+    <a href="about.html">About and sources</a>
+    <button type="button" id="offline" hidden>Save for offline use (45 MB)</button>
+  </footer>
+  <noscript><p class="def">EnDict needs JavaScript to search.</p></noscript>
+  <script src="js/forms.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
