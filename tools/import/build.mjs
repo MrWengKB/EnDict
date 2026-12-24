@@ -1,7 +1,8 @@
 /*
- * Builds data/ and download/ from the source dictionary.
+ * ARCHIVE: the import that first built EnDict. The master data is now dict/; corrections go there.
+ * Writes data/ and download/ under an output folder outside this one.
  *
- *   node tools/build.mjs path/to/dictionary.jsonl.gz
+ *   node tools/import/build.mjs path/to/dictionary.jsonl.gz ../EnDict-import
  *
  * Source: v2/dictionary.jsonl.gz in
  * https://github.com/CloudBytes-Academy/English-Dictionary-Open-Source
@@ -14,10 +15,12 @@ import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const Forms = require('../js/forms.js');
-const ROOT = path.resolve(import.meta.dirname, '..');
-const src = process.argv[2];
-if (!src) { console.error('usage: node tools/build.mjs dictionary.jsonl.gz'); process.exit(1); }
+const Forms = require('../../js/forms.js');
+const REPO = path.resolve(import.meta.dirname, '../..');
+const [src, dest] = process.argv.slice(2);
+if (!src || !dest) { console.error('usage: node tools/import/build.mjs dictionary.jsonl.gz outdir'); process.exit(1); }
+const ROOT = path.resolve(dest);
+if ((ROOT + path.sep).startsWith(REPO + path.sep)) { console.error('the output folder must be outside EnDict'); process.exit(1); }
 
 const SHARD_BYTES = 90_000;
 const POS = { noun: 'n', verb: 'v', adjective: 'a', adverb: 'r', preposition: 'p', conjunction: 'c', pronoun: 'o', interjection: 'i', prefix: 'x', suffix: 'y', article: 't' };

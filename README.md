@@ -17,24 +17,26 @@ There is no server code. The page loads a list of all 613,000 headwords (`data/w
 | `js/app.js` | Search and pages |
 | `js/forms.js` | Rules and irregular forms, shared by the site and the build |
 | `sw.js` | Offline support |
-| `data/`, `download/` | Built files, do not edit by hand |
-| `tools/build.mjs` | Builds them from the source dictionary |
+| `dict/` | **The master data. Make all corrections here** |
+| `data/`, `download/wiktionary-words.txt` | Built from `dict/`, do not edit by hand |
+| `tools/publish.mjs` | Builds them |
+| `tools/import/` | Archive: the scripts that first built the data from its sources |
 
-To rebuild, download [`v2/dictionary.jsonl.gz`](https://github.com/CloudBytes-Academy/English-Dictionary-Open-Source/tree/main/v2) to somewhere outside this folder (everything here is published), then run:
+## Corrections
 
-```bash
-node tools/build.mjs ~/Downloads/dictionary.jsonl.gz
-```
-
-Then add the words from Wiktionary. Download the `enwiktionary` XML dump (one `.xml.bz2` file) from https://dumps.wikimedia.org/other/mediawiki_content_current/enwiktionary/, keep it and the output outside this folder, and run:
+Find the word in `dict/` (one entry per line, in a file named after its first letter), edit that line, and rebuild. The line format is described at the top of `tools/publish.mjs`.
 
 ```bash
-python3 tools/wiktionary/extract.py ~/Downloads/enwiktionary-DATE.xml.bz2 ~/Downloads/wiktionary-extract
-python3 tools/wiktionary/convert.py ~/Downloads/wiktionary-extract .
-node tools/merge-wiktionary.mjs . ~/Downloads/wiktionary-extract data
+grep -n '"k":"blunderbuss"' dict/b.jsonl
 ```
 
-The build moves 460 of Webster's meanings that start with "To ..." from adjective to verb, because the source labels them wrongly.
+```bash
+node tools/publish.mjs
+```
+
+## New sources
+
+No source data is needed to build the site. When importing a new source, keep it and the import's output outside this folder (everything here is published), and **only add words that `dict/` lacks**: later corrections exist only in `dict/`. The scripts in `tools/import/` write the format of `data/`, not of `dict/`.
 
 ## Sources and licence
 

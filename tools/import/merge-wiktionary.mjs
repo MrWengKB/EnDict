@@ -1,8 +1,10 @@
 // Adds Wiktionary single words that EnDict lacks, without names, to a COPY of EnDict's data.
-// usage: node tools/merge-wiktionary.mjs . EXTRACT_DIR data   (run after tools/build.mjs; EXTRACT_DIR holds convert.py's output)
+// ARCHIVE. usage: node tools/import/merge-wiktionary.mjs ENDICT_DIR EXTRACT_DIR OUTDIR/data   (EXTRACT_DIR holds convert.py's output)
 import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib';
 import crypto from 'node:crypto'; import readline from 'node:readline';
 const [endict, ex, out] = process.argv.slice(2);
+const REPO = path.resolve(import.meta.dirname, '../..') + path.sep;
+if (!out || (path.resolve(out) + path.sep).startsWith(REPO)) throw new Error('give an output folder outside EnDict');
 const lines = p => readline.createInterface({ input: fs.createReadStream(p).pipe(zlib.createGunzip()), crlfDelay: Infinity });
 
 const entries = new Map(), spell = new Map();
