@@ -7,7 +7,7 @@ const CORE = 'endict-core';
 const DATA = 'endict-data-';
 const TIMEOUT_MS = 3000;
 const FILES = ['./', 'about.html', 'style.css', 'js/forms.js', 'js/app.js', 'data/index.json',
-  'manifest.webmanifest', 'favicon.svg?v=2', 'icons/icon-192.png?v=2', 'icons/icon-512.png?v=2', 'icons/apple-touch-icon.png?v=2', 'LICENSE-DATA.md'];
+  'manifest.webmanifest', 'favicon.svg?v=2', 'icons/icon-192.png?v=2', 'icons/icon-512.png?v=2', 'icons/apple-touch-icon.png?v=2', 'icons/icon-512-maskable.png?v=2', 'LICENSE-DATA.md'];
 
 const dataCache = v => DATA + v;
 
