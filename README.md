@@ -36,7 +36,7 @@ node tools/publish.mjs
 
 ## New sources
 
-No source data is needed to build the site. When importing a new source, keep it and the import's output outside this folder (everything here is published), and **only add words that `dict/` lacks**: later corrections exist only in `dict/`. The scripts in `tools/import/` write the format of `data/`, not of `dict/`.
+No source data is needed to build the site. When importing a new source, keep the source files in `../EnDict-raw/` (never in this folder or the repository: everything here is published) and the import's output outside this folder, and **only add words that `dict/` lacks**: later corrections exist only in `dict/`. The scripts in `tools/import/` write the format of `data/`, not of `dict/`.
 
 ## Sources and licence
 
